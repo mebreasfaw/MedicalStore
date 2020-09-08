@@ -47,6 +47,12 @@ class CompanyComponent extends React.Component {
     this.setState({ companyDataList: companydata.data.data });
   }
 
+  viewCompanyDetails = (company_id) => {
+    console.log(company_id);
+    console.log(this.props);
+    this.props.history.push("/companydetails/" + company_id);
+  };
+
   render() {
     return (
       <section className="content">
@@ -190,7 +196,7 @@ class CompanyComponent extends React.Component {
                     </thead>
                     <tbody>
                       {this.state.companyDataList.map((company) => (
-                        <tr>
+                        <tr key={company.id}>
                           <td>{company.id}</td>
                           <td>{company.name}</td>
                           <td>{company.license_no}</td>
@@ -198,9 +204,14 @@ class CompanyComponent extends React.Component {
                           <td>{company.contact_no}</td>
                           <td>{company.email}</td>
                           <td>{company.description}</td>
-                          <td>{company.added_on}</td>
+                          <td>{new Date(company.added_on).toLocaleString()}</td>
                           <td>
-                            <button className="btn btn-block btn-warning">
+                            <button
+                              className="btn btn-block btn-warning"
+                              onClick={() =>
+                                this.viewCompanyDetails(company.id)
+                              }
+                            >
                               View
                             </button>
                           </td>
