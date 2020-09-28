@@ -56,12 +56,6 @@ class CompanyAccountComponent extends React.Component {
     this.setState({ companyAccountdata: companyAccountdata.data.data });
   }
 
-  viewCompanyDetails = (company_id) => {
-    console.log(company_id);
-    console.log(this.props);
-    this.props.history.push("/companydetails/" + company_id);
-  };
-
   render() {
     return (
       <section className="content">
